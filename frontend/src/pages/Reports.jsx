@@ -698,7 +698,25 @@ const css = `
     background: transparent; border: 1px solid transparent; color: var(--text-secondary);
     font-family: inherit; font-size: 13.5px; font-weight: 600;
   }
-  .rp-tab:hover { color: var(--text-primary); background: var(--bg-panel); }
+  /* Tabs: no lift / brightness from the global button hover, own soft cyan hover instead */
+  .rp-nav .rp-tab:not(:disabled) {
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .rp-nav .rp-tab:not(:disabled):hover,
+  .rp-nav .rp-tab:not(:disabled):active {
+    transform: none;
+    filter: none;
+    color: var(--accent-cyan);
+    background: color-mix(in srgb, var(--accent-cyan) 10%, var(--bg-panel));
+    border-color: color-mix(in srgb, var(--accent-cyan) 38%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-cyan) 10%, transparent);
+  }
+  .rp-nav .rp-tab.is-active:not(:disabled):hover {
+    background: color-mix(in srgb, var(--accent-cyan) 16%, var(--bg-panel));
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-cyan) 16%, transparent);
+  }
+  .rp-nav .rp-tab:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 2px; }
   .rp-tab.is-active { color: var(--accent-cyan); background: var(--bg-panel); border-color: var(--accent-cyan-dim); }
   .rp-meta { display: flex; align-items: center; gap: 10px; flex: none; font-size: 12px; color: var(--text-muted); }
   .rp-scope {
